@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Final Lab Task</title>
+    </head>
+    
+    <body>
+        <center>
+            <h1>My Portfolio</h1>
+        </center>
+
+        <button id="switchBtn" onclick="toggleMode()">Switch Mode</button>
+
+        <h2>Hello</h2>
+        <h2 id="greetMsg"></h2>
+        <h2 id="timeMsg"></h2>
+
+        <center>
+            <button id="aboutBtn" onclick="About()">About</button>
+            <button id="projectsBtn" onclick="Projects()">Projects</button>
+            <button id="contactBtn" onclick="Contact()">Contact</button>
+        </center>
+        
+        <div id="aboutPage" style="display:none;">
+            <center>
+                <h2>About Me</h2>
+                <p>Name: Md. Aryan Ahnaf Patwary</p>
+                <p>ID: 23-54779-3</p>
+                <p>Department: CSE</p>
+                <p>Semester: 09</p>
+            </center>
+        </div>
+
+        <div id="projectsPage" style="display:none;">
+            <center>
+                <h2>Projects</h2>
+                <p>1. JAVA Project</p>
+                <p>2. Database Project</p>
+                <p>3. C# Project</p>
+                <p>4. Web Technologies Project</p>
+            </center>
+        </div>
+
+        <div id="contactPage" style="display:none;">
+            <center>
+                <h2>Contact Form</h2>
+                <form onsubmit="return Submit()">
+                    <label>Name:</label>
+                    <input type="text" id="name">
+
+                    <label>Email:</label>
+                    <input type="text" id="email">
+
+                    <label>Message:</label>
+                    <input type="text" id="message">
+
+                    <button type="submit">Submit</button>
+                </form>
+            </center>
+
+            <script>
+                function toggleMode()
+                {
+                    var body=document.body;
+                    var title=document.getElementById("switchBtn");
+
+                    if (body.style.backgroundColor === "black")
+                    {
+                        body.style.backgroundColor = "white";
+                        body.style.color = "black";
+                        title.innerHTML = "Dark Mode";
+                    } 
+                    else
+                    {
+                        body.style.backgroundColor = "black";
+                        body.style.color = "white";
+                        title.innerHTML = "Light Mode";
+                    }
+                }
+
+                function Greet()
+                {
+                    var date=new Date();
+                    var time=new Date().getHours();
+                    var greetMsg=document.getElementById("greetMsg");
+                    var timeMsg=document.getElementById("timeMsg");
+                        
+                    if (time < 12)
+                    {
+                        greetMsg.innerHTML = "Good Morning!";
+                    }
+                    else if (time < 18)
+                    {
+                        greetMsg.innerHTML = "Good Afternoon!";
+                    }
+                    else
+                    {
+                        greetMsg.innerHTML = "Good Evening!";
+                    }
+                    timeMsg.innerHTML = "Time: " + date.toLocaleTimeString();
+                }
+                
+                Greet();
+
+                function About()
+                {
+                    document.getElementById("aboutPage").style.display = "block";
+                    document.getElementById("projectsPage").style.display = "none";
+                    document.getElementById("contactPage").style.display = "none";
+                }
+
+                function Projects()
+                {
+                    document.getElementById("aboutPage").style.display = "none";
+                    document.getElementById("projectsPage").style.display = "block";
+                    document.getElementById("contactPage").style.display = "none";
+                }
+
+                function Contact()
+                {
+                    document.getElementById("aboutPage").style.display = "none";
+                    document.getElementById("projectsPage").style.display = "none";
+                    document.getElementById("contactPage").style.display = "block";
+                }
+
+                function Submit()
+                {
+                    var name=document.getElementById("name").value;
+                    var email=document.getElementById("email").value;
+                    var message=document.getElementById("message").value;
+
+                    if(name === "" || email === "" || message === "")
+                    {
+                        alert("Please fill in all fields.");
+                        return false;
+                    }
+                    if (email.indexOf("@")==-1 || email.indexOf(".")==-1)
+                    {
+                        alert("Enter a valid email address.");
+                        return false;
+                    }
+                    if (message.length<10)
+                    {
+                        alert("Message must be 10 characters or more.");
+                        return false;
+                    }
+                    
+                    alert("Form submitted successfully!");
+                }
+            </script>
+    </body>
+</html>
